@@ -1,0 +1,12 @@
+"This aerial view captures a busy urban area featuring intersecting roads, various buildings, and multiple vehicles, illustrating a structured city infrastructure layout. 
+<p> Van-5 </p>
+<p> Van-6 </p>
+<p> Van-7 </p>
+<p> Van-8 </p> [SEG] cluster near the top-left buildings; 
+<p> Van-4 </p> [SEG] is situated close to upper-level structures; 
+<p> Van-3 </p> [SEG] lies near the middle-upper section by the road; along the lower-section roads, 
+<p> Dump-Truck </p> [SEG], 
+<p> Van-1 </p> [SEG],
+<p> Small-Car-1 </p> [SEG], 
+<p> Small-Car-2 </p> [SEG] are positioned on the traffic lanes, and 
+<p> Van-2 </p> [SEG] is near the lower-middle area adjacent to the road."

@@ -1,0 +1,1440 @@
+掩码数量与[SEG]标记不匹配的文件报告
+============================================================
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 0
+图像路径: data/SAMRS/image/train_10005_0012.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: An aerial view captures a busy industrial port area featuring water on the left, a sprawling vehicle...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 30
+图像路径: data/SAMRS/image/train_10140_0003.png
+[SEG]标记数量: 0
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac with multiple airplanes parked across the concrete s...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 120
+图像路径: data/SAMRS/image/train_10460_0001.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport scene with runways, taxiways, and aircraft positioned across th...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 138
+图像路径: data/SAMRS/image/train_10538_0000.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an airport tarmac area with several aircraft parked, surrounded by infrast...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 182
+图像路径: data/SAMRS/image/train_10711_0001.png
+[SEG]标记数量: 29
+掩码数量: 28
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a waterway bustling with maritime activity, where multiple dry - cargo shi...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 184
+图像路径: data/SAMRS/image/train_10724_0003.png
+[SEG]标记数量: 0
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac where multiple airplanes are parked near terminal st...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 234
+图像路径: data/SAMRS/image/train_10943_0000.png
+[SEG]标记数量: 2
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a mixed - use area featuring sports facilities, buildings, and vehicles, w...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 255
+图像路径: data/SAMRS/image/train_11003_0001.png
+[SEG]标记数量: 4
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a riverside scene featuring docks, various watercraft, and surrounding nat...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 321
+图像路径: data/SAMRS/image/train_1118_0002.png
+[SEG]标记数量: 4
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a sprawling industrial complex, where roads intersect amidst numerous indu...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 443
+图像路径: data/SAMRS/image/train_11734_0001.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport scene with runways, taxiways, and aircraft positioned aroun...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 519
+图像路径: data/SAMRS/image/train_12025_0003.png
+[SEG]标记数量: 2
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The aerial view showcases a water - centered scene featuring a bridge, multiple motorboats, and deve...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 645
+图像路径: data/SAMRS/image/train_12490_0001.png
+[SEG]标记数量: 2
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an urban landscape featuring a network of roads, clustered residential bui...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 652
+图像路径: data/SAMRS/image/train_12508_0001.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a rural area surrounded by dense forests, featuring a mix of developed spa...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 675
+图像路径: data/SAMRS/image/train_12587_0001.png
+[SEG]标记数量: 2
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a busy port area adjacent to dark waters, where <p> Dry-Cargo-Ship </p> [S...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 740
+图像路径: data/SAMRS/image/train_12897_0004.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a port area where docks, water, and ships coexist, with industrial structu...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 741
+图像路径: data/SAMRS/image/train_12899_0000.png
+[SEG]标记数量: 2
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a sports and recreational site featuring multiple tennis courts, a parking...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 788
+图像路径: data/SAMRS/image/train_130_0005.png
+[SEG]标记数量: 11
+掩码数量: 21
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a maritime scene featuring a body of water adjacent to a landmass with win...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 801
+图像路径: data/SAMRS/image/train_13163_0002.png
+[SEG]标记数量: 0
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a sprawling outdoor space that combines recreational facilities, resident...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 825
+图像路径: data/SAMRS/image/train_13249_0001.png
+[SEG]标记数量: 6
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac with various aircraft stationed across different sec...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 847
+图像路径: data/SAMRS/image/train_13356_0001.png
+[SEG]标记数量: 12
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: An aerial view of an airport tarmac presents a busy operational scene with various airplanes positio...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 881
+图像路径: data/SAMRS/image/train_1348_0002.png
+[SEG]标记数量: 0
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a residential neighborhood interspersed with dense greenery, where houses,...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 894
+图像路径: data/SAMRS/image/train_13570_0014.png
+[SEG]标记数量: 0
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a serene scene of a waterway adjacent to residential areas and green field...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1021
+图像路径: data/SAMRS/image/train_14038_0001.png
+[SEG]标记数量: 3
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a busy port area with water bodies, industrial buildings, roads, and stora...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1078
+图像路径: data/SAMRS/image/train_14248_0000.png
+[SEG]标记数量: 0
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a port scene by the water, where several cargo ships are positioned around...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1098
+图像路径: data/SAMRS/image/train_14326_0000.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image presents an aerial view of a coastal or port - related area that includes a landmass with ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1155
+图像路径: data/SAMRS/image/train_14548_0000.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an industrial and urban area featuring buildings, roads, railroad tracks, ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1232
+图像路径: data/SAMRS/image/train_1482_0001.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an industrial port area by the water, featuring various infrastructure, st...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1240
+图像路径: data/SAMRS/image/train_14856_0003.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view depicts a busy port area with a waterway running alongside industrial and cargo - h...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1267
+图像路径: data/SAMRS/image/train_14988_0003.png
+[SEG]标记数量: 7
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: An aerial perspective reveals a parking lot adjacent to railway tracks, featuring organized parking ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1322
+图像路径: data/SAMRS/image/train_15156_0000.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an airport scene with a distinctive terminal structure and multiple airpla...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1417
+图像路径: data/SAMRS/image/train_15574_0002.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a well - organized area that combines urban infrastructure, sports facilit...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1422
+图像路径: data/SAMRS/image/train_155_0001.png
+[SEG]标记数量: 1
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a serene area surrounded by dense trees, featuring a sports field and a ro...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1466
+图像路径: data/SAMRS/image/train_157_0001.png
+[SEG]标记数量: 7
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view depicts an airport tarmac where multiple airplanes are positioned around terminal b...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1473
+图像路径: data/SAMRS/image/train_15818_0001.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an outdoor area featuring highways, sports facilities, and vehicles, with ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1512
+图像路径: data/SAMRS/image/train_15949_0002.png
+[SEG]标记数量: 5
+掩码数量: 17
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This satellite image presents a region where waterways intersect with urban and rural landscapes, fe...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1542
+图像路径: data/SAMRS/image/train_16102_0000.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a sports and urban area with athletic fields, buildings, and vehicles, sho...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1603
+图像路径: data/SAMRS/image/train_16351_0000.png
+[SEG]标记数量: 2
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a tranquil area blending recreational, residential, and infrastructural sp...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1661
+图像路径: data/SAMRS/image/train_1717_0003.png
+[SEG]标记数量: 1
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a mixed landscape that combines residential zones, wooded areas, and a spo...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1677
+图像路径: data/SAMRS/image/train_1773_0000.png
+[SEG]标记数量: 3
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a sports and residential area with open fields, tennis courts, a baseball ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1704
+图像路径: data/SAMRS/image/train_1875_0003.png
+[SEG]标记数量: 5
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a busy airport tarmac with several airplanes parked near a large terminal ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1717
+图像路径: data/SAMRS/image/train_192_0002.png
+[SEG]标记数量: 1
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a tranquil residential neighborhood with a central road bordered by house...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1778
+图像路径: data/SAMRS/image/train_222_0026.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport tarmac area, showcasing parked airplanes and adjacent infrastru...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1791
+图像路径: data/SAMRS/image/train_2268_0003.png
+[SEG]标记数量: 13
+掩码数量: 14
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport scene with numerous airplanes parked near facilities, roads, an...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1797
+图像路径: data/SAMRS/image/train_228_0002.png
+[SEG]标记数量: 4
+掩码数量: 11
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an urban area integrating industrial zones, roads, and a waterfront, with ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1823
+图像路径: data/SAMRS/image/train_2375_0000.png
+[SEG]标记数量: 0
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an industrial waterfront area featuring buildings, highways, and a body of...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1904
+图像路径: data/SAMRS/image/train_2733_0003.png
+[SEG]标记数量: 5
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image presents an aerial view of a port or dock area where various vessels are moored or navigat...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1918
+图像路径: data/SAMRS/image/train_278_0004.png
+[SEG]标记数量: 1
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a bustling urban landscape featuring a waterfront, intersecting roads, and...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 1931
+图像路径: data/SAMRS/image/train_2838_0062.png
+[SEG]标记数量: 7
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a bustling port area where various ships are positioned near the dock alon...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2072
+图像路径: data/SAMRS/image/train_3483_0000.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a riverside or coastal area where extensive water bodies meet land covere...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2088
+图像路径: data/SAMRS/image/train_3573_0002.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac with several aircraft positioned around terminal str...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2128
+图像路径: data/SAMRS/image/train_373_0001.png
+[SEG]标记数量: 1
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view depicts an industrial port area by the water, featuring docks, roads, and various f...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2131
+图像路径: data/SAMRS/image/train_3753_0003.png
+[SEG]标记数量: 5
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a bustling port environment where various ships are moored alongside indus...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2169
+图像路径: data/SAMRS/image/train_3904_0001.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a port area with adjacent land that includes roads, parking lots, building...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2202
+图像路径: data/SAMRS/image/train_4053_0000.png
+[SEG]标记数量: 1
+掩码数量: 17
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image presents an aerial view of a water area with numerous ships scattered across different sec...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2209
+图像路径: data/SAMRS/image/train_4076_0003.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a rural or suburban area featuring expansive grassy fields, a paved road, ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2304
+图像路径: data/SAMRS/image/train_441_0002.png
+[SEG]标记数量: 10
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The aerial view presents a mixed urban layout with residential areas, roads, railroad tracks, and tr...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2387
+图像路径: data/SAMRS/image/train_4813_0000.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: Aerial view of an airport tarmac reveals multiple airplanes parked near industrial structures, with ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2417
+图像路径: data/SAMRS/image/train_4927_0001.png
+[SEG]标记数量: 0
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image depicts an aerial view of a bustling port area with industrial facilities and several carg...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2459
+图像路径: data/SAMRS/image/train_5060_0000.png
+[SEG]标记数量: 1
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a busy airport scene with runways, taxiways, and several airplanes parked ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2481
+图像路径: data/SAMRS/image/train_5193_0003.png
+[SEG]标记数量: 2
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an airport complex with expansive tarmacs, buildings, and surrounding road...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2482
+图像路径: data/SAMRS/image/train_5198_0000.png
+[SEG]标记数量: 2
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view depicts a bustling industrial port area featuring various facilities, storage zones...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2515
+图像路径: data/SAMRS/image/train_5318_0002.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport scene with runways, taxiways, and multiple airplanes situated a...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2567
+图像路径: data/SAMRS/image/train_5507_0001.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: An aerial view captures a landscape featuring roads, lush green fields, and dense clusters of trees,...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2609
+图像路径: data/SAMRS/image/train_5656_0001.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image depicts a port area with calm waters where several warships are docked near piers. <p> War...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2626
+图像路径: data/SAMRS/image/train_5743_0000.png
+[SEG]标记数量: 1
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an outdoor area that combines recreational and transportation spaces, feat...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2637
+图像路径: data/SAMRS/image/train_5790_0050.png
+[SEG]标记数量: 0
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac with multiple airplanes parked near runways and taxi...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2638
+图像路径: data/SAMRS/image/train_5794_0004.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a bustling port area featuring a waterfront, industrial infrastructure, an...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2645
+图像路径: data/SAMRS/image/train_5820_0000.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport scene with multiple aircraft parked on the tarmac, adjacent...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2821
+图像路径: data/SAMRS/image/train_643_0000.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image presents an aerial view of a calm sea with several fishing boats scattered across the wate...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2877
+图像路径: data/SAMRS/image/train_6710_0000.png
+[SEG]标记数量: 3
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a mixed urban - suburban area featuring residential neighborhoods, a multi...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2889
+图像路径: data/SAMRS/image/train_673_0006.png
+[SEG]标记数量: 3
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an area with a port, parking lots, buildings, and intersecting roads, show...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2893
+图像路径: data/SAMRS/image/train_675_0001.png
+[SEG]标记数量: 2
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an industrial waterfront scene with large storage tanks, docks, and variou...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2917
+图像路径: data/SAMRS/image/train_6816_0002.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a waterfront area featuring water bodies, urban infrastructure, and marit...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2918
+图像路径: data/SAMRS/image/train_6816_0003.png
+[SEG]标记数量: 0
+掩码数量: 11
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a harbor area where fishing boats are moored near docks, with surrounding ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2972
+图像路径: data/SAMRS/image/train_7077_0000.png
+[SEG]标记数量: 6
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a suburban landscape that combines recreational spaces, residential areas...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 2997
+图像路径: data/SAMRS/image/train_7182_0003.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases an airport scene with winding runways, taxiways, and patches of greenery,...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3026
+图像路径: data/SAMRS/image/train_7340_0000.png
+[SEG]标记数量: 10
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac where multiple aircraft are parked at gates, surroun...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3029
+图像路径: data/SAMRS/image/train_7348_0003.png
+[SEG]标记数量: 1
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: An aerial view of a park presents a well - arranged space featuring winding paths, abundant greenery...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3135
+图像路径: data/SAMRS/image/train_7754_0001.png
+[SEG]标记数量: 2
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a landscape featuring a body of water, a bridge, and several motorboats ne...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3142
+图像路径: data/SAMRS/image/train_7759_0002.png
+[SEG]标记数量: 5
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a coastal or port water area, showcasing a layout with vessels distributed...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3157
+图像路径: data/SAMRS/image/train_7849_0000.png
+[SEG]标记数量: 0
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: Aerial view of an airport tarmac with multiple airplanes parked near runways, showcasing an orderly ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3165
+图像路径: data/SAMRS/image/train_7888_0000.png
+[SEG]标记数量: 2
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a port area with industrial constructions, docks, and a vast water body, r...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3167
+图像路径: data/SAMRS/image/train_7895_0001.png
+[SEG]标记数量: 3
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a mixed-use area with parking lots, roads, lush greenery, and infrastructu...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3184
+图像路径: data/SAMRS/image/train_7958_0003.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an airport tarmac where multiple aircraft are positioned on the marked con...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3217
+图像路径: data/SAMRS/image/train_8078_0001.png
+[SEG]标记数量: 2
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view depicts a section of a water body adjacent to industrial port facilities, with seve...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3294
+图像路径: data/SAMRS/image/train_8403_0003.png
+[SEG]标记数量: 4
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac with multiple aircraft parked near terminal building...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3331
+图像路径: data/SAMRS/image/train_8563_0000.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a bustling port environment where a wide expanse of dark water meets a bus...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3438
+图像路径: data/SAMRS/image/train_8936_0000.png
+[SEG]标记数量: 2
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a calm water area featuring a dock and a bridge, showcasing a blend of mar...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3448
+图像路径: data/SAMRS/image/train_8988_0003.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac and surrounding taxiways, where multiple aircraft ar...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3475
+图像路径: data/SAMRS/image/train_9095_0002.png
+[SEG]标记数量: 2
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport tarmac with several aircraft parked and taxiing, surrounded by ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3476
+图像路径: data/SAMRS/image/train_9096_0000.png
+[SEG]标记数量: 10
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a bustling port environment where various ships are situated in the water...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3569
+图像路径: data/SAMRS/image/train_950_0000.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a port scene by the water, with fishing boats anchored near docks in the c...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3574
+图像路径: data/SAMRS/image/train_951_0006.png
+[SEG]标记数量: 4
+掩码数量: 15
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial perspective reveals a bustling port or waterway environment, where diverse vessels and a...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3583
+图像路径: data/SAMRS/image/train_9580_0000.png
+[SEG]标记数量: 3
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial perspective showcases a waterway flanked by green fields and industrial zones, with vari...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3596
+图像路径: data/SAMRS/image/train_9671_0000.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an industrial and airport complex with various structures, runways, and ai...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3666
+图像路径: data/SAMRS/image/train_9977_0000.png
+[SEG]标记数量: 0
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a quiet residential neighborhood with neatly arranged houses, trees, and s...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3692
+图像路径: data/SAMRS/image/valid_1102_0000.png
+[SEG]标记数量: 1
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a bustling port environment featuring water basins, extensive road networ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3740
+图像路径: data/SAMRS/image/valid_1354_0001.png
+[SEG]标记数量: 2
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport tarmac with marked taxiways, grassy areas, and multiple airplan...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3752
+图像路径: data/SAMRS/image/valid_1417_0003.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an industrial and airport area featuring buildings, roads, and aircraft, w...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3765
+图像路径: data/SAMRS/image/valid_1487_0001.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: An aerial perspective reveals a sprawling airport complex featuring runways, buildings, and open tar...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3783
+图像路径: data/SAMRS/image/valid_1585_0001.png
+[SEG]标记数量: 3
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a waterfront scene with industrial structures along the shoreline and seve...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3788
+图像路径: data/SAMRS/image/valid_1620_0001.png
+[SEG]标记数量: 5
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image presents an aerial perspective of a port area where docks, industrial buildings, and sever...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3791
+图像路径: data/SAMRS/image/valid_1635_0002.png
+[SEG]标记数量: 6
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport scene with parking lots, buildings, and road networks, wher...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3888
+图像路径: data/SAMRS/image/valid_2057_0001.png
+[SEG]标记数量: 2
+掩码数量: 7
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image presents an aerial view of a coastal urban area featuring water bodies, a bridge, various ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 3922
+图像路径: data/SAMRS/image/valid_2207_0001.png
+[SEG]标记数量: 9
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view depicts a residential neighborhood with a main road running through it, surrounded ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4023
+图像路径: data/SAMRS/image/valid_2600_0000.png
+[SEG]标记数量: 8
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The aerial view presents a suburban area blending residential neighborhoods, roads, and a recreation...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4028
+图像路径: data/SAMRS/image/valid_2615_0002.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an airport scene with taxiways, runways, and aircraft parking areas, showc...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4072
+图像路径: data/SAMRS/image/valid_2814_0003.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an urban area featuring roads, residential buildings, a waterway, and brid...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4114
+图像路径: data/SAMRS/image/valid_2957_0001.png
+[SEG]标记数量: 2
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a highway system with multiple lanes adjacent to arid, sparsely vegetated ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4140
+图像路径: data/SAMRS/image/valid_307_0000.png
+[SEG]标记数量: 4
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: A bird's-eye view captures a bustling waterfront area where various vessels are moored near a curved...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4325
+图像路径: data/SAMRS/image/valid_371_0001.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport scene featuring runways, grassy areas, and an apron with aircra...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4340
+图像路径: data/SAMRS/image/valid_3784_0000.png
+[SEG]标记数量: 10
+掩码数量: 15
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: Aerial view presents a harbor scene with a pier extending into the water, where various vessels are ...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4358
+图像路径: data/SAMRS/image/valid_3854_0002.png
+[SEG]标记数量: 11
+掩码数量: 10
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: Aerial view of a maritime area shows various ships and boats distributed across the water, suggestin...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4485
+图像路径: data/SAMRS/image/valid_4222_0000.png
+[SEG]标记数量: 1
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a coastal scene where the ocean stretches alongside shoreline buildings an...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4504
+图像路径: data/SAMRS/image/valid_4330_0001.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: The image depicts a calm maritime scene over a dark green expanse of water, where <p> Dry-Cargo-Ship...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4558
+图像路径: data/SAMRS/image/valid_4630_0052.png
+[SEG]标记数量: 0
+掩码数量: 5
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a busy airport tarmac with multiple airplanes parked on marked concrete su...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4684
+图像路径: data/SAMRS/image/valid_5057_0000.png
+[SEG]标记数量: 3
+掩码数量: 9
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a sports complex with a well - organized layout of athletic facilities, f...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4711
+图像路径: data/SAMRS/image/valid_5182_0001.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a serene area featuring roads, lush greenery, a water body with vegetation...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4761
+图像路径: data/SAMRS/image/valid_5404_0003.png
+[SEG]标记数量: 0
+掩码数量: 3
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an airport scene with runways, aprons, and surrounding facilities. <p> C91...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4777
+图像路径: data/SAMRS/image/valid_5488_0000.png
+[SEG]标记数量: 4
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a bustling port area with multiple vessels docked along the waterway, surr...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4781
+图像路径: data/SAMRS/image/valid_5519_0001.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a bustling port and its surrounding urban area, where industrial buildings...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4782
+图像路径: data/SAMRS/image/valid_5523_0001.png
+[SEG]标记数量: 10
+掩码数量: 11
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a busy port scene where various ships are either docked near the industria...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 4830
+图像路径: data/SAMRS/image/valid_5782_0000.png
+[SEG]标记数量: 4
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a landscape featuring a road running along the left side, adjacent to a wo...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5006
+图像路径: data/SAMRS/image/valid_6696_0000.png
+[SEG]标记数量: 0
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures an airport complex featuring runways, buildings, and parked aircraft, with...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5021
+图像路径: data/SAMRS/image/valid_6806_0002.png
+[SEG]标记数量: 1
+掩码数量: 11
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents a bustling port and urban landscape featuring water bodies, parking areas,...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5097
+图像路径: data/SAMRS/image/valid_7081_0001.png
+[SEG]标记数量: 5
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a waterway scene bordered by green land, where maritime vessels and a brid...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5140
+图像路径: data/SAMRS/image/valid_7254_0038.png
+[SEG]标记数量: 4
+掩码数量: 6
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view presents an urban area with sports facilities, buildings, and road networks, showca...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5211
+图像路径: data/SAMRS/image/valid_7590_0002.png
+[SEG]标记数量: 2
+掩码数量: 8
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view captures a coastal urban landscape integrating industrial port activities, resident...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5256
+图像路径: data/SAMRS/image/valid_7786_0000.png
+[SEG]标记数量: 1
+掩码数量: 2
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial image captures a port scene featuring a dock with industrial structures and a large expa...
+
+============================================================
+[MISMATCH] 发现不匹配: 文件 data/SAMRSDatas_filtered.json
+样本索引: 5336
+图像路径: data/SAMRS/image/valid_8275_0000.png
+[SEG]标记数量: 0
+掩码数量: 4
+
+对话文本片段:
+  [human]: Could you perform an in-depth analysis of this photo, including interleaved segmentation masks to ma...
+  [gpt]: This aerial view showcases a bustling freight terminal, where neatly arranged parking areas, colorfu...
+
+
+============================================================
+检测总结:
+已检查文件数: 1
+已检查样本数: 5371
+不匹配样本数: 130
+错误文件数: 0

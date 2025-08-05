@@ -7,7 +7,7 @@ from transformers import CLIPVisionModel, CLIPImageProcessor, CLIPVisionConfig
 
 def build_vision_tower(local_files_only=False, cache_dir=None):
     # vision_tower = 'internlm/internlm-xcomposer2d5-clip'
-    vision_tower = '/root/autodl-tmp/internlm-xcomposer2d5-clip'
+    vision_tower = '/root/mh/models/internlm-xcomposer2d5-clip'
     return CLIPVisionTower(vision_tower, local_files_only=local_files_only, cache_dir=cache_dir)
 
 
@@ -87,25 +87,25 @@ class CLIPVisionTower(nn.Module):
             raise ValueError(f'Unexpected select feature: {self.select_feature}')
         return image_features
 
-    def forward(self, images, glb_GN, sub_GN):
+    def forward(self, images, glb_GN, sub_GN): # 这里已经分配到了cuda1
         if not self.is_loaded:
             self.load_model()
         assert type(images) is list
         shapes = []
         input_imgs = []
-        for img in images:
-            _, C, H, W = img.shape
-            shapes.append([H//560, W//560])
-            sub_img = img.reshape(1,3,H//560,560,W//560,560).permute(0,2,4,1,3,5).reshape(-1,3,560,560).contiguous()
-            glb_img = torch.nn.functional.interpolate(img.float(), size=(560,560), mode='bicubic',).to(sub_img.dtype)
+        for img in images: # 图像预处理，device='cuda:1'
+            _, C, H, W = img.shape #3 1680 1680
+            shapes.append([H//560, W//560]) # [[3, 3]]
+            sub_img = img.reshape(1,3,H//560,560,W//560,560).permute(0,2,4,1,3,5).reshape(-1,3,560,560).contiguous() # 子图像块
+            glb_img = torch.nn.functional.interpolate(img.float(), size=(560,560), mode='bicubic',).to(sub_img.dtype) # 全局缩放图像
             input_imgs.append(glb_img)
             input_imgs.append(sub_img)
-        input_imgs = torch.cat(input_imgs, dim=0)
+        input_imgs = torch.cat(input_imgs, dim=0) # 拼接成批次
 
         image_forward_outs = self.vision_tower(input_imgs.to(device=self.device, dtype=self.dtype), output_hidden_states=True)
-        image_features = self.feature_select(image_forward_outs).to(input_imgs.dtype) ### B*?, N, C
-        _, N, C = image_features.shape
-        H = int(math.sqrt(N))
+        image_features = self.feature_select(image_forward_outs).to(input_imgs.dtype) ### B*?, N, C 特征提取
+        _, N, C = image_features.shape # 1600 1024
+        H = int(math.sqrt(N)) # 40
         assert N == 40 ** 2
 
         output_imgs = []
@@ -132,7 +132,7 @@ class CLIPVisionTower(nn.Module):
 
         output_imgs = torch.cat(output_imgs, dim=1)
 
-        return output_imgs, output_len
+        return output_imgs, output_len # 返回处理后的特征张量和长度列表 cuda1
 
     @property
     def dummy_feature(self):

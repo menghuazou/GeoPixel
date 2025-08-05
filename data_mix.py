@@ -210,13 +210,27 @@ class Sample_dataset(Dataset):
                             raise ValueError(f"Invalid JSON file: {polygons_file}")
                     # Processing the polygons data
                     masks = []
+                    # 在 data_mix.py 的 __get_item__ 方法中添加调试代码
+                    print(f"Sample keys: {list(data.keys())}")  # 查看实际存在的键
+                    # print(f"Data source: {self.data_list[idx]}")  # 定位问题文件
                     for polygon in data["polygons"]:
+                    # for polygon in data["annotations"]["polygons"]["polygon"]:
                         mask = np.zeros((h, w), dtype=np.uint8)
-                        for poly in polygon:
-                            assert len(poly) > 0 and len(poly[0]) == 2, "invalid multiple polygons"
-                            cv2.fillPoly(mask, np.array([poly], dtype=np.int32), color=1)
+                        # for poly in polygon:
+                        #     assert len(poly) > 0 and len(poly[0]) == 2, "invalid multiple polygons"
+                        #     cv2.fillPoly(mask, np.array([poly], dtype=np.int32), color=1)
+                        assert len(polygon) > 0 and len(polygon[0]) == 2, "invalid multiple polygons"
+                        # cv2.fillPoly(mask, np.array([poly], dtype=np.int32), color=1)
+                        cv2.fillPoly(mask, np.array([polygon], dtype=np.int32), color=1)
                         masks.append(mask)
-                    assert len(masks) == conv_text.count('[SEG]') , f"number of grounding tokens are not equal to number of masks provided with image: {image_file}"
+
+                    seg_count = conv_text.count('[SEG]')
+                    mask_count = len(masks)
+                    # 检查掩码数量是否匹配，不匹配时跳过
+                    if mask_count != seg_count:
+                        print(f"掩码数量不匹配: 图像={image_file}, [SEG]标记={seg_count}, 掩码={mask_count}")
+                        return None  # 返回None表示跳过此样本
+                    # assert len(masks) == conv_text.count('[SEG]') , f"number of grounding tokens{seg_cout} are not equal to number of masks{lenofmask} provided with image: {image_file}"
 
                 elif 'segmentation' in self.raw_data[i]:
 
@@ -245,27 +259,67 @@ class Sample_dataset(Dataset):
     def get_item(self, ):
         text_input, image, image_g, masks, ori_hw = [], [], [], [], []
 
-        for i in range(self.batch_size):
+        valid_samples = 0
+        # for i in range(self.batch_size):
+        #     idx = random.randrange(len(self.raw_data))
+        #     sample = self.__get_item__(idx)
+        #     text_input.append(sample['text_input'])
+        #
+        #     if sample['image'] is None:
+        #         pass
+        #     else:
+        #         images_batch = []       # list of 1xCxHxW
+        #         if type(sample['image']) is list:
+        #             for im in sample['image']:
+        #                 images_batch.append(im.unsqueeze(0))
+        #         else:
+        #             images_batch.append(sample['image'].unsqueeze(0))
+        #             if sample['image_g'] is None:
+        #                 pass
+        #             else:
+        #                 image_g.append(sample['image_g'].unsqueeze(0))
+        #                 masks.append(sample['masks'])
+        #                 ori_hw.append(sample['ori_hw'])
+        #         image.append(images_batch)
+
+        # 重试机制确保获得足够数量的有效样本
+        max_attempts = self.batch_size * 5  # 最多尝试5倍于批大小的次数
+        attempts = 0
+
+        while valid_samples < self.batch_size and attempts < max_attempts:
+            attempts += 1
             idx = random.randrange(len(self.raw_data))
             sample = self.__get_item__(idx)
+
+            # 跳过无效样本
+            if sample is None:
+                continue
+
             text_input.append(sample['text_input'])
 
-            if sample['image'] is None:
-                pass
-            else:
-                images_batch = []       # list of 1xCxHxW
+            if sample['image'] is not None:
+                images_batch = []
                 if type(sample['image']) is list:
                     for im in sample['image']:
                         images_batch.append(im.unsqueeze(0))
                 else:
                     images_batch.append(sample['image'].unsqueeze(0))
-                    if sample['image_g'] is None:
-                        pass
-                    else:
+                    if sample['image_g'] is not None:
                         image_g.append(sample['image_g'].unsqueeze(0))
                         masks.append(sample['masks'])
                         ori_hw.append(sample['ori_hw'])
                 image.append(images_batch)
+
+            valid_samples += 1
+
+        # 如果未能获得足够样本，使用部分批次或报错
+        if valid_samples < self.batch_size:
+            print(f"⚠️ 警告: 只获取到 {valid_samples}/{self.batch_size} 个有效样本")
+            # 这里可以根据需要决定是继续使用部分批次还是报错
+            # 为了安全，我们继续使用部分批次
+
+
+
         if self.has_mask:
             data_type = 'grounding' 
         elif self.has_img : 
@@ -276,9 +330,16 @@ class Sample_dataset(Dataset):
             'text_input': text_input,
             'data_type': data_type,
         }
-        if self.has_img:
+        # if self.has_img:
+        #     sample['image'] = image
+        # if self.has_mask:
+        #     sample['image_g'] = image_g
+        #     sample['ori_hw'] = ori_hw
+        #     sample['masks'] = masks
+        if self.has_img and image:  # 确保有图像数据
             sample['image'] = image
-        if self.has_mask:
+
+        if self.has_mask and image_g:  # 确保有接地数据
             sample['image_g'] = image_g
             sample['ori_hw'] = ori_hw
             sample['masks'] = masks

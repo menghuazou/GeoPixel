@@ -22,17 +22,19 @@ from model.geopixel import GeoPixelForCausalLM
 
 IGNORE_TOKEN_ID = LabelSmoother.ignore_index
 
+
 @dataclass
 class ModelArguments:
     model_name_or_path: Optional[str] = field(default='')
     # GeoPixelModel arguments
     vision_pretrained: Optional[str] = field(default='facebook/sam2-hiera-large')
     train_mask_decoder: bool = True
-    out_dim : int = 256
-    ce_loss_weight : float = 1.0
-    dice_loss_weight : float = 0.5
-    bce_loss_weight : float = 2.0
+    out_dim: int = 256
+    ce_loss_weight: float = 1.0
+    dice_loss_weight: float = 0.5
+    bce_loss_weight: float = 2.0
     is_pretrained: bool = False
+
 
 @dataclass
 class DataArguments:
@@ -46,13 +48,19 @@ class DataArguments:
 
 @dataclass
 class TrainingArguments(transformers.TrainingArguments):
+    # 新增 local_rank 参数（类型为 int，默认值为 0）
+    local_rank: int = field(
+        default=0,
+        metadata={"help": "Local rank passed from distributed launcher."}
+    )
+    deepspeed="ds_config_zero2.json",  # 确保路径正确
     cache_dir: Optional[str] = field(default=None)
     optim: str = field(default='adamw_torch')
     max_length: int = field(
         default=8192,
         metadata={
             'help':
-            'Maximum sequence length. Sequences will be right padded (and possibly truncated).'
+                'Maximum sequence length. Sequences will be right padded (and possibly truncated).'
         },
     )
     use_lora: bool = False
@@ -60,13 +68,14 @@ class TrainingArguments(transformers.TrainingArguments):
     fix_sampler: bool = True
     auto_resume: bool = False
     resume_dir: Optional[str] = field(default=None)
-    start_epoch : int = field(default=0)
+    start_epoch: int = field(default=0)
     label_names: List[str] = field(default_factory=lambda: ['samples'])
+
 
 @dataclass
 class LoraArguments:
-    lora_r: int = 8 
-    lora_alpha: int = 16 
+    lora_r: int = 8
+    lora_alpha: int = 16
     lora_dropout: float = 0.05
     lora_target_modules: List[str] = field(default_factory=lambda: [
         'attention.wqkv',
@@ -78,7 +87,9 @@ class LoraArguments:
     lora_weight_path: str = ''
     lora_bias: str = 'none'
 
+
 local_rank = None
+
 
 def rank0_print(*args):
     if local_rank == 0:
@@ -106,13 +117,13 @@ class DataCollatorForSupervisedDataset:
             if 'masks' in instances[0]:
                 batch['image_g'] = [instance['image_g'] for instance in instances]
                 batch['ori_hw'] = [instance['ori_hw'] for instance in instances]
-                batch['masks'] = [instance['masks'] for instance in instances]  
+                batch['masks'] = [instance['masks'] for instance in instances]
         return dict(samples=batch)
 
 
 def make_supervised_data_module(
-    tokenizer: transformers.PreTrainedTokenizer,
-    data_args,
+        tokenizer: transformers.PreTrainedTokenizer,
+        data_args,
 ) -> Dict:
     """Make dataset and collator for supervised fine-tuning."""
 
@@ -169,6 +180,7 @@ def make_supervised_data_module(
         data_collator=data_collator,
     )
 
+
 class CustomTrainer(Trainer):
     def compute_loss(self, model, inputs, return_outputs=False):
         loss, outputs = super().compute_loss(model, inputs, return_outputs=True)
@@ -185,7 +197,8 @@ class CustomTrainer(Trainer):
         self.log(logs)
 
         return (loss, outputs) if return_outputs else loss
-    
+
+
 def train():
     global local_rank
 
@@ -197,7 +210,12 @@ def train():
         training_args,
         lora_args,
     ) = parser.parse_args_into_dataclasses()
-    
+
+    # 确保 DeepSpeed 配置正确
+    if training_args.deepspeed:
+        rank0_print(f"Using DeepSpeed config: {training_args.deepspeed}")
+    local_rank = training_args.local_rank
+
     if getattr(training_args, 'deepspeed', None):
         training_args.distributed_state.distributed_type = DistributedType.DEEPSPEED
 
@@ -231,33 +249,40 @@ def train():
         trust_remote_code=True,
     )
     tokenizer.pad_token = tokenizer.unk_token
-    special_tokens = ['[SEG]','<p>', '</p>']
+    special_tokens = ['[SEG]', '<p>', '</p>']
     tokenizer.add_tokens(special_tokens, special_tokens=True)
-    seg_token_idx,bop_token_idx, eop_token_idx = [
+    seg_token_idx, bop_token_idx, eop_token_idx = [
         tokenizer(token, add_special_tokens=False).input_ids[0] for token in special_tokens
     ]
 
     geo_model_args.update({
-        "seg_token_idx" : seg_token_idx, # segmentation token index
-        "bop_token_idx" : bop_token_idx, # begining of phrase token index
-        "eop_token_idx" : eop_token_idx  # end of phrase token index
+        "seg_token_idx": seg_token_idx,  # segmentation token index
+        "bop_token_idx": bop_token_idx,  # begining of phrase token index
+        "eop_token_idx": eop_token_idx  # end of phrase token index
     })
 
-    torch_dtype = torch.float32
-    if training_args.bf16:
-        torch_dtype = torch.bfloat16
-    elif training_args.fp16:
-        torch_dtype = torch.half
+    # torch_dtype = torch.float32
+    # if training_args.bf16:
+    #     torch_dtype = torch.bfloat16
+    # elif training_args.fp16:
+    #     torch_dtype = torch.half
+
+    torch_dtype = torch.bfloat16 if training_args.bf16 else torch.float32
 
     # Load model and tokenizer
     rank0_print(f'Load model from: {model_args.model_name_or_path}')
     model = GeoPixelForCausalLM.from_pretrained(
         model_args.model_name_or_path,
         config=config,
-        torch_dtype=torch_dtype, 
-        low_cpu_mem_usage=True, 
+        torch_dtype=torch_dtype,
+        # torch_dtype=torch.bfloat16 if training_args.bf16 else torch.float32,  # 设置数据类型
+        device_map=None,  # 确保没有设备映射
+        low_cpu_mem_usage=True,
         **geo_model_args
     )
+
+    # DeepSpeed 会自动处理设备分配，不需要显式转移到CPU
+    # 模型参数将根据DeepSpeed配置自动分配到适当设备
 
     model.config.eos_token_id = tokenizer.eos_token_id
     model.config.bos_token_id = tokenizer.bos_token_id
@@ -267,7 +292,7 @@ def train():
     if not model_args.is_pretrained:
         rank0_print(f'Initializing Vision Modules: {model_args.vision_pretrained}')
         model.model.initialize_geopixel_modules(model.config)
-    
+
     if training_args.use_lora:
 
         for name, param in model.model.named_parameters():
@@ -276,7 +301,14 @@ def train():
         lora_config = LoraConfig(
             r=lora_args.lora_r,
             lora_alpha=lora_args.lora_alpha,
-            target_modules=lora_args.lora_target_modules,
+            # target_modules=lora_args.lora_target_modules,
+            target_modules=[  # 直接使用列表
+                'attention.wqkv',
+                'attention.wo',
+                'feed_forward.w1',
+                'feed_forward.w2',
+                'feed_forward.w3'
+            ],
             lora_dropout=lora_args.lora_dropout,
             bias=lora_args.lora_bias,
             task_type='CAUSAL_LM',
@@ -285,7 +317,7 @@ def train():
         model = get_peft_model(model, lora_config)
         if training_args.gradient_checkpointing:
             model.enable_input_require_grads()
-    
+
     if training_args.fix_vit:
         model.vit.requires_grad_(False)
     else:
@@ -295,36 +327,35 @@ def train():
     if training_args.fix_sampler:
         model.vision_proj.requires_grad_(False)
     else:
-        model.vision_proj.requires_grad_(True)    
-    
-    # make some modules trainable
+        model.vision_proj.requires_grad_(True)
+
+        # make some modules trainable
     trainable_modules = ["output", "tok_embeddings", "sam_mask_decoder", "text_hidden_fcs"]
     for name, param in model.named_parameters():
-        if any([ module in name for module in trainable_modules]):
+        if any([module in name for module in trainable_modules]):
             param.requires_grad = True
-    
+
     model.resize_token_embeddings(len(tokenizer))
     if training_args.use_lora:
         model.print_trainable_parameters()
-    model.to(torch.bfloat16)
-    
-    # for name, param in model.named_parameters():
-    #     print(f"Layer: {name} | Data type: {param.dtype} | Trainable: {param.requires_grad} | Size: {param.size()}")
 
     # Load data
     data_module = make_supervised_data_module(
         tokenizer=tokenizer, data_args=data_args)
     transformers.processing_utils.logging.enable_progress_bar()
-    
     # Start trainer
     trainer = CustomTrainer(
-        model=model, 
-        tokenizer=tokenizer, 
-        args=training_args, 
-        **data_module, 
+        model=model,
+        tokenizer=tokenizer,
+        args=training_args,
+        **data_module,
     )
+    # 训练前检查 DeepSpeed 状态
+    if trainer.is_deepspeed_enabled:
+        rank0_print("DeepSpeed is enabled")
+
     trainer.train()
-    trainer.save_state() 
+    trainer.save_state()
 
     global_step = trainer.state.global_step
     last_checkpoint_dir = os.path.join(training_args.output_dir, "checkpoint-last")
@@ -332,8 +363,9 @@ def train():
 
     trainer.model_wrapped.save_checkpoint(last_checkpoint_dir)
     trainer.save_model(last_checkpoint_dir)
-    
+
     rank0_print(f"Final checkpoint saved at step {global_step} in 'checkpoint-last/'")
+
 
 if __name__ == '__main__':
     train()

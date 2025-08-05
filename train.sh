@@ -1,8 +1,10 @@
 #!/bin/bash
-export CUDA_DEVICE_MAX_CONNECTIONS=1
+export CUDA_DEVICE_MAX_CONNECTIONS=4
 DIR=`pwd`
 
-export MODEL="internlm/internlm-xcomposer2d5-7b"
+#export MODEL="internlm/internlm-xcomposer2d5-7b"
+export MODEL="/root/mh/models/internlm-xcomposer2d5-7b"
+
 # export DATA="path of data"
 export DATA="data.txt"
 

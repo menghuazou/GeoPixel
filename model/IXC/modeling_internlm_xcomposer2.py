@@ -83,7 +83,7 @@ def set_random_seed(seed, set_cudnn=False):
     """
     torch.manual_seed(seed)
     if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)  # For multi-GPU.
+        torch.cuda.manual_seed_all(seed)  # For multi-GPU. 多GPU训练的可复现性
     np.random.seed(seed)
     random.seed(seed)
     if set_cudnn and torch.backends.cudnn.is_available():
@@ -174,7 +174,7 @@ class InternLMXComposer2ForCausalLM(InternLM2PreTrainedModel):
         if image is None:
             return None
         if isinstance(image, str):
-            _, ext = os.path.splitext(image)
+            _, ext = os.path.splitext(image) # ext：".png"
             if ext.lower() in image_extensions:
                 image = Image.open(image)
                 image = Image_transform(image, hd_num = hd_num)
@@ -185,33 +185,33 @@ class InternLMXComposer2ForCausalLM(InternLM2PreTrainedModel):
             else:
                 print ('Unknow input format', image)
                 return None
-            image = self.vis_processor(image).unsqueeze(0).to(self.device)
+            image = self.vis_processor(image).unsqueeze(0).to(self.device) # cuda0
         else:
             assert isinstance(image, torch.Tensor)
             image = image.to(self.device)
 
         img_embeds, atts_img, img_target = self.img2emb(image)
-        return img_embeds
+        return img_embeds # tensor, device='cuda:1', dtype=torch.bfloat16)
 
     def img2emb(self, image):
         # Ensure all tensors are on the same device
-        self.plora_glb_GN = self.plora_glb_GN.to(self.device)
-        self.plora_sub_GN = self.plora_sub_GN.to(self.device)
+        self.plora_glb_GN = self.plora_glb_GN.to(self.device) # 全局 Group Normalization 参数
+        self.plora_sub_GN = self.plora_sub_GN.to(self.device) # cuda0，子区域 Group Normalization 参数
 
         img_embeds, img_split = self.vit([image],
-            self.plora_glb_GN, self.plora_sub_GN)
+            self.plora_glb_GN, self.plora_sub_GN) # CLIPVisionTower已经初始化了，因此直接调用``CLIPVisionTower`` 类的``forward`` 方法;self.vit是实例
         if len(img_split) > 1:
             print ('Batch Size >1 is not supported.')
             assert 0
-        img_embeds = self.vision_proj(img_embeds)
+        img_embeds = self.vision_proj(img_embeds) # device='cuda:1', dtype=torch.bfloat16
         atts_img = torch.ones(
-            img_embeds.size()[:-1], dtype=torch.long).to(self.device)
+            img_embeds.size()[:-1], dtype=torch.long).to(self.device) # cuda0，创建全1的注意力掩码( atts_img )，标记所有图像嵌入位置为有效
 
         img_target = torch.ones(
             img_embeds.size()[:2], dtype=torch.long).to(
-                self.device) * -100
+                self.device) * -100 # 创建全-100的目标张量( img_target )，用于指示模型在计算损失时忽略这些位置
 
-        return img_embeds, atts_img, img_target
+        return img_embeds, atts_img, img_target # cuda1,cuda0,cuda0
 
     def prompt_wrap(self, img_embeds, prompt):
         batch_size = img_embeds.shape[0]
@@ -265,7 +265,7 @@ class InternLMXComposer2ForCausalLM(InternLM2PreTrainedModel):
         parts = prompt.split('<ImageHere>') # ['', '[UNUSED_TOKEN_146]user\nCan you provide a thorough description of this image? Please output with interleaved segmentation masks for the corresponding phrases.[UNUSED_TOKEN_145]\n[UNUSED_TOKEN_146]assistant\n']
         wrap_embeds, wrap_im_mask = [], []
         temp_len = 0
-        need_bos = True
+        need_bos = True # Beginning of Sentence，受否添加BOS标记
 
         if len(parts) != image_nums + 1:
             #raise ValueError('Invalid <ImageHere> prompt format.')
@@ -274,38 +274,38 @@ class InternLMXComposer2ForCausalLM(InternLM2PreTrainedModel):
             hd_num = 6
         else:
             hu_num = hd_num
-        for idx, part in enumerate(parts):
+        for idx, part in enumerate(parts): # 文本编码流程，处理每个part
             if need_bos or len(part) > 0:
                 part_tokens = self.tokenizer(
-                    part,
+                    part, # ""
                     return_tensors='pt',
                     padding='longest',
-                    add_special_tokens=need_bos).to(self.device)
+                    add_special_tokens=need_bos).to(self.device) # {'input_ids': tensor([[1]], device='cuda:0'), 'attention_mask': tensor([[1]], device='cuda:0')}
                 if need_bos:
                     need_bos = False
 
                 part_embeds = self.model.tok_embeddings(
-                    part_tokens.input_ids).to(self.device)
+                    part_tokens.input_ids).to(self.device) # 将离散的标记ID转换为连续的向量表示（词嵌入）;cuda0
                 wrap_embeds.append(part_embeds)
                 wrap_im_mask.append(torch.zeros(part_embeds.shape[:2]).to(self.device))
                 temp_len += part_embeds.shape[1]
             if idx < image_nums:
                 img = self.encode_img(image[idx], hd_num)
-                wrap_embeds.append(img)
-                wrap_im_mask.append(torch.ones(img.shape[:2]).to(self.device))
-                temp_len += img.shape[1]
+                wrap_embeds.append(img) # 将图像嵌入添加到 wrap_embeds 列表
+                wrap_im_mask.append(torch.ones(img.shape[:2]).to(self.device)) #全1掩码
+                temp_len += img.shape[1] #当前序列长度
 
             if temp_len > self.max_length:
                 break
 
-        wrap_embeds = torch.cat([t.to(self.device) for t in wrap_embeds], dim=1) # device='cuda:0', dtype=torch.bfloat16
-        wrap_im_mask = torch.cat([t.to(self.device) for t in wrap_im_mask], dim=1)
+        wrap_embeds = torch.cat([t.to(self.device) for t in wrap_embeds], dim=1) # 将所有嵌入向量在维度1上拼接，并确保在目标设备上；device='cuda:0', dtype=torch.bfloat16
+        wrap_im_mask = torch.cat([t.to(self.device) for t in wrap_im_mask], dim=1) # 转为布尔类型
         wrap_embeds = wrap_embeds[:, :self.max_length]
         wrap_im_mask = wrap_im_mask[:, :self.max_length].bool()
         inputs = {
             'inputs_embeds': wrap_embeds
         }
-        return inputs, wrap_im_mask, temp_len
+        return inputs, wrap_im_mask, temp_len # 返回包含嵌入向量的输入字典、掩码和实际序列长度
 
     def interleav_wrap(self, img_list, text_list, image_nums):
         temp_embeds = []
@@ -563,7 +563,9 @@ class InternLMXComposer2ForCausalLM(InternLM2PreTrainedModel):
                                       inputs_embeds=None,
                                       im_mask=None,
                                       infer_mode='base',
-                                      **kwargs): # 这里也是在循环？
+                                      **kwargs): 
+
+                                      
         if past_key_values is not None:
             past_length = past_key_values[0][0].shape[2]
 

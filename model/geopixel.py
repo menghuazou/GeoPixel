@@ -98,10 +98,10 @@ class GeoPixelMetaModel:
         for param in self.visual_model.parameters():
             param.requires_grad = False
 
-        if config.train_mask_decoder:
+        if config.train_mask_decoder: #  是否启用SAM掩码解码器（sam_mask_decoder）的训练状态
             self.visual_model.sam_mask_decoder.train()
             for param in self.visual_model.sam_mask_decoder.parameters():
-                param.requires_grad = True
+                param.requires_grad = True # 让所有参数参与训练
 
         # text projection layer
         in_dim = config.hidden_size  # 4096
@@ -134,7 +134,7 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
         self.ce_loss_weight = kwargs.pop("ce_loss_weight", None)
         self.dice_loss_weight = kwargs.pop("dice_loss_weight", None)
         self.bce_loss_weight = kwargs.pop("bce_loss_weight", None)
-        self.seg_token_idx = kwargs.pop("seg_token_idx")
+        self.seg_token_idx = kwargs.pop("seg_token_idx") # 92550;弹出键为"seg_token_idx"的值，并赋值给self.seg_token_idx,后续不访问这个键值
 
         super().__init__(config) # 视觉vit建立
         self.model = GeoPixelModel(config, **kwargs) # kwargs: {'bop_token_idx': 92551, 'eop_token_idx': 92552, 'vision_pretrained': 'facebook/sam2-hiera-large'}
@@ -148,7 +148,7 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
         Arguments:
           image (np.ndarray or str)
         """
-        if image is None:
+        if image is None: # <PIL.PngImagePlugin.PngImageFile image mode=RGB size=800x800 at 0x7F7820219780>
             return None
         if isinstance(image, str):
             _, ext = os.path.splitext(image)
@@ -159,11 +159,11 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
             else:
                 print ('Unknow input format', image)
                 return None
-        else:
+        else: # 直接获取张量形状作为原始尺寸
             assert isinstance(image, torch.Tensor)
             _orig_hw = [image.shape[:2]]
-        image = self.model._transform(image)
-        image = image[None, ...].to(self.device) # device='cuda:0'
+        image = self.model._transform(image) # 缩放与归一化
+        image = image[None, ...].to(self.device) # device='cuda:0'；主模型在cuda0,视觉特征处理在cuda1
         assert ( len(image.shape) == 4 and image.shape[1] == 3), f"image must be of size 1x3xHxW, got {image.shape}"
         features = self.get_visual_embs(image)
         return features,_orig_hw
@@ -176,10 +176,10 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
             assert (
                 len(img_batch.shape) == 4 and img_batch.shape[1] == 3
             ), f"grounding_img_batch must be of size Bx3xHxW, got {img_batch.shape}"
-            backbone_out = self.model.visual_model.forward_image(img_batch)
-            _, vision_feats, _, _ = self.model.visual_model._prepare_backbone_features(backbone_out)
+            backbone_out = self.model.visual_model.forward_image(img_batch) # Sam2Base 处理图像
+            _, vision_feats, _, _ = self.model.visual_model._prepare_backbone_features(backbone_out) # Sam2Base处理骨干网络输出，提取 视觉特征 （ vision_feats ）
             if self.model.visual_model.directly_add_no_mem_embed:
-                vision_feats[-1] = vision_feats[-1] + self.model.visual_model.no_mem_embed
+                vision_feats[-1] = vision_feats[-1] + self.model.visual_model.no_mem_embed # 特征增强
             feats = [
                 feat.permute(1, 2, 0).view(batch_size, -1, *feat_size)
                 for feat, feat_size in zip(vision_feats[::-1], self.model._bb_feat_sizes[::-1])
@@ -200,7 +200,7 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
             kwargs['output_hidden_states'] = True
             kwargs['use_cache'] = False
 
-            torch.cuda.empty_cache()
+            torch.cuda.empty_cache() # 清理GPU内存
             outputs = super().forward(**kwargs)
 
             if inference:
@@ -212,7 +212,7 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
 
             hidden_states = []
             assert len(self.model.text_hidden_fcs) == 1
-            hidden_states.append(self.model.text_hidden_fcs[0](output_hidden_states[-1]))
+            hidden_states.append(self.model.text_hidden_fcs[0](output_hidden_states[-1])) # 对原始隐藏状态进行线性变换
             last_hidden_state = torch.stack(hidden_states, dim=-1).sum(dim=-1)
 
             seg_token_mask = outputs.seg_token_mask.to(last_hidden_state.device)
@@ -326,15 +326,15 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
         **kwargs,
     ):
         with torch.no_grad():
-            inputs, im_mask, _ = self.interleav_wrap_chat(query, images, history=history, hd_num=hd_num)
+            inputs, im_mask, _ = self.interleav_wrap_chat(query, images, history=history, hd_num=hd_num) # 返回值 inputs 为模型输入，im_mask 为图像掩码，最后一个返回值被忽略
             inputs = {
                 k: v.to(self.device)
                 for k, v in inputs.items() if torch.is_tensor(v)
-            } # 'inputs_embeds': device='cuda:0', dtype=torch.bfloat16)
+            } # 设备同步'inputs_embeds': device='cuda:0', dtype=torch.bfloat16)
             eos_token_id = [
                 tokenizer.eos_token_id,
                 #tokenizer.convert_tokens_to_ids(['[UNUSED_TOKEN_145]'])[0]
-            ]
+            ] # 结束标记ID
             all_pred_masks = []
 
             if stream:
@@ -365,8 +365,8 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
             response = response.replace("[UNUSED_TOKEN_145]","")
             history = history + [(query, response)]
             if len(images)==1 and isinstance(images[0], str):
-                output_hidden_states = outputs.hidden_states[-1]
-                seg_token_mask = (output_ids[:, 1:-1] == self.seg_token_idx).to(output_hidden_states.device)
+                output_hidden_states = outputs.hidden_states[-1] # 最后一层隐藏状态
+                seg_token_mask = (output_ids[:, 1:-1] == self.seg_token_idx).to(output_hidden_states.device) # 分割标记
                 inputs_embeds_len = inputs['inputs_embeds'].size(1)
                 seg_token_mask = torch.cat(
                     [
@@ -381,7 +381,7 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
                 last_hidden_state = torch.stack(hidden_states, dim=-1).sum(dim=-1)
                 seg_token_mask = seg_token_mask.to(last_hidden_state.device)
                 pred_embeddings = [states[masks] for states, masks in zip(last_hidden_state, seg_token_mask)]
-                image_g_features, ori_hw = self.encode_g_img(images[0])  # device='cuda:1', ori_hw:  [(800, 800)]dtype=torch.bfloat16)
+                image_g_features, ori_hw = self.encode_g_img(images[0])  # device='cuda:1', ori_hw:  [(800, 800)]dtype=torch.bfloat16) encode_g_img 与前面 encode_img 的不同？
 
                 for i in range(len(pred_embeddings)): # len(pred_embeddings)=1
                     if (pred_embeddings[i].numel()== 0):

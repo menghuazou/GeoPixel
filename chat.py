@@ -15,7 +15,7 @@ def rgb_color_text(text, r, g, b):
 def parse_args(args):
     parser = argparse.ArgumentParser(description="Chat with GeoPixel")
     # parser.add_argument("--version", default="MBZUAI/GeoPixel-7B")
-    parser.add_argument("--version", default="/root/autodl-tmp/models/geopixel-7b")
+    parser.add_argument("--version", default="/root/mh/models/geopixel-7b")
     # parser.add_argument("--version", default=r"D:\LLM\models\geopixel-7b")
     parser.add_argument("--vis_save_path", default="./vis_output", type=str)
     return parser.parse_args(args)
@@ -83,19 +83,19 @@ def main(args): # Namespace(version='/root/autodl-tmp/models/geopixel-7b', vis_s
         with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
             response, pred_masks = model.evaluate(tokenizer, query, images = image, max_new_tokens = 300)
 
-        if pred_masks and '[SEG]' in response:
+        if pred_masks and '[SEG]' in response: # device='cuda:1'
             pred_masks = pred_masks[0]
-            pred_masks = pred_masks.detach().cpu().numpy()
+            pred_masks = pred_masks.detach().cpu().numpy() # # 从GPU移到CPU并转NumPy
             pred_masks = pred_masks > 0
             image_np = cv2.imread(image_path)
             image_np = cv2.cvtColor(image_np, cv2.COLOR_BGR2RGB)
 
-            save_img = image_np.copy()
+            save_img = image_np.copy() # 创建副本用于可视化
             pattern = r'<p>(.*?)</p>\s*\[SEG\]'
             matched_text = re.findall(pattern, response)
-            phrases = [text.strip() for text in matched_text]
+            phrases = [text.strip() for text in matched_text] # ['swimming pool', 'tennis court', 'numerous small vehicles']
 
-            for i in range(pred_masks.shape[0]):
+            for i in range(pred_masks.shape[0]): #  遍历每个分割区域进行可视化
                 mask = pred_masks[i]
 
                 color = [random.randint(0, 255) for _ in range(3)]
@@ -109,7 +109,7 @@ def main(args): # Namespace(version='/root/autodl-tmp/models/geopixel-7b', vis_s
                         save_img)
             if matched_text:    # [' swimming pool ', ' tennis court ', ' numerous small vehicles ']
                 split_desc = response.split('[SEG]')
-                cleaned_segments = [re.sub(r'<p>(.*?)</p>', '', part).strip() for part in split_desc]
+                cleaned_segments = [re.sub(r'<p>(.*?)</p>', '', part).strip() for part in split_desc] # 移除<p>标签
                 reconstructed_desc = ""
                 for i, part in enumerate(cleaned_segments):
                     reconstructed_desc += part + ' '

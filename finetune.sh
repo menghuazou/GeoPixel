@@ -1,5 +1,6 @@
 #!/bin/bash
-export CUDA_DEVICE_MAX_CONNECTIONS=1
+# 设置CUDA设备最大连接数
+export CUDA_DEVICE_MAX_CONNECTIONS=2
 
 # Use huggingface mirror to speed up downloads in China
 export HF_ENDPOINT="https://hf-mirror.com"
@@ -12,14 +13,15 @@ DIR=`pwd`
 # git lfs install
 # git clone https://huggingface.co/MBZUAI/GeoPixel-7B
 # Then set MODEL to local path like: export MODEL="./GeoPixel-7B"
-export MODEL="MBZUAI/GeoPixel-7B"
+#export MODEL="MBZUAI/GeoPixel-7B"
+export MODEL="/root/mh/models/geopixel-7b"
 # export DATA="path of data"
 export DATA="data.txt"
 
-GPUS_PER_NODE=4
-NNODES=1
-NODE_RANK=0
-MASTER_ADDR=localhost
+GPUS_PER_NODE=4 # 每个节点使用的GPU数量为4
+NNODES=1 # 每个节点使用的GPU数量为4
+NODE_RANK=0 # 当前节点的排名为0（主节点）
+MASTER_ADDR=localhost # 主节点IP
 MASTER_PORT=6001
 
 DISTRIBUTED_ARGS="
