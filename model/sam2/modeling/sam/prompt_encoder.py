@@ -145,7 +145,7 @@ class PromptEncoder(nn.Module):
         points: Optional[Tuple[torch.Tensor, torch.Tensor]],
         boxes: Optional[torch.Tensor],
         masks: Optional[torch.Tensor],
-        text_embeds: Optional[torch.Tensor],
+        text_embeds: Optional[torch.Tensor], # 预计算的文本特征向量；表示文本提示的语义信息（如"狗的图片"）
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """
         Embeds different types of prompts, returning both sparse and dense

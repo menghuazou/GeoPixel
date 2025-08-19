@@ -301,7 +301,7 @@ class SAM2Base(torch.nn.Module):
         assert backbone_features.size(2) == self.sam_image_embedding_size
         assert backbone_features.size(3) == self.sam_image_embedding_size
 
-        # a) Handle point prompts
+        # a) Handle point prompts # IXC 的提示是如何传入的？
         if point_inputs is not None:
             sam_point_coords = point_inputs["point_coords"]
             sam_point_labels = point_inputs["point_labels"]
@@ -494,7 +494,7 @@ class SAM2Base(torch.nn.Module):
         self,
         frame_idx,
         is_init_cond_frame,
-        current_vision_feats,
+        current_vision_feats, # 当前帧的多尺度视觉特征
         current_vision_pos_embeds,
         feat_sizes,
         output_dict,

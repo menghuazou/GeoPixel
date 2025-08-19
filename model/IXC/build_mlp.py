@@ -7,7 +7,8 @@ from transformers import CLIPVisionModel, CLIPImageProcessor, CLIPVisionConfig
 
 def build_vision_tower(local_files_only=False, cache_dir=None):
     # vision_tower = 'internlm/internlm-xcomposer2d5-clip'
-    vision_tower = '/root/mh/models/internlm-xcomposer2d5-clip'
+    # vision_tower = '/root/mh/models/internlm-xcomposer2d5-clip'
+    vision_tower = '/root/autodl-tmp/models/internlm-xcomposer2d5-clip'
     return CLIPVisionTower(vision_tower, local_files_only=local_files_only, cache_dir=cache_dir)
 
 

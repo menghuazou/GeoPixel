@@ -39,6 +39,7 @@ def padding_336(b, pad=336):
     return b
 
 def Image_transform(img, hd_num=25):
+    # hd_num: 图像经过自适应分割后，生成的局部区域（patches）数量上限
     print(f"HD is {hd_num}")
     width, height = img.size
     print(f'orignal HW : {width} {height}')

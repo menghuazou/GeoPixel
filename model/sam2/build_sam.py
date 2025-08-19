@@ -99,7 +99,8 @@ def build_sam2_hf(model_id, **kwargs):
         repo_id=model_id,
         filename=checkpoint_name,
         resume_download=True,
-        local_dir="/root/mh/models/sam2",
+        # local_dir="/root/mh/models/sam2",
+        local_dir="/root/autodl-tmp/models/sam2-hiera-large",
     )
     return build_sam2(config_file=config_name, ckpt_path=ckpt_path, **kwargs)
 

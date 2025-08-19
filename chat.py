@@ -15,7 +15,9 @@ def rgb_color_text(text, r, g, b):
 def parse_args(args):
     parser = argparse.ArgumentParser(description="Chat with GeoPixel")
     # parser.add_argument("--version", default="MBZUAI/GeoPixel-7B")
-    parser.add_argument("--version", default="/root/mh/models/geopixel-7b")
+    # parser.add_argument("--version", default="/root/mh/models/geopixel-7b")
+    # parser.add_argument("--version", default="/root/mh/GeoPixel/internlm-xcomposer2d5-7b-trained-0806")
+    parser.add_argument("--version", default="/root/mh/GeoPixel/model_merged/geopixel-7b-trained-0806")
     # parser.add_argument("--version", default=r"D:\LLM\models\geopixel-7b")
     parser.add_argument("--vis_save_path", default="./vis_output", type=str)
     return parser.parse_args(args)
@@ -73,7 +75,8 @@ def main(args): # Namespace(version='/root/autodl-tmp/models/geopixel-7b', vis_s
         query = "Can you provide a thorough description of this image? Please output with interleaved segmentation masks for the corresponding phrases."
         #query = f"Can you provide a thorough description of the this image? Please output with interleaved segmentation masks for the corresponding phrases."
         # image_path = input("Please input the image path: ")
-        image_path = "images/example1.png"
+        # image_path = "images/example1.png"
+        image_path = "data/SAMRS/image/train_100_0002.png"
         if not os.path.exists(image_path):
             print("File not found in {}".format(image_path))
             continue
@@ -83,10 +86,10 @@ def main(args): # Namespace(version='/root/autodl-tmp/models/geopixel-7b', vis_s
         with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
             response, pred_masks = model.evaluate(tokenizer, query, images = image, max_new_tokens = 300)
 
-        if pred_masks and '[SEG]' in response: # device='cuda:1'
-            pred_masks = pred_masks[0]
-            pred_masks = pred_masks.detach().cpu().numpy() # # 从GPU移到CPU并转NumPy
-            pred_masks = pred_masks > 0
+        if pred_masks and '[SEG]' in response: # device='cuda:1'；同时满足两个条件才处理
+            pred_masks = pred_masks[0] # 取第一个样本的掩码
+            pred_masks = pred_masks.detach().cpu().numpy()
+            pred_masks = pred_masks > 0 # 二值化处理，大于0的为True
             image_np = cv2.imread(image_path)
             image_np = cv2.cvtColor(image_np, cv2.COLOR_BGR2RGB)
 
@@ -96,18 +99,18 @@ def main(args): # Namespace(version='/root/autodl-tmp/models/geopixel-7b', vis_s
             phrases = [text.strip() for text in matched_text] # ['swimming pool', 'tennis court', 'numerous small vehicles']
 
             for i in range(pred_masks.shape[0]): #  遍历每个分割区域进行可视化
-                mask = pred_masks[i]
+                mask = pred_masks[i] # 当前掩码
 
                 color = [random.randint(0, 255) for _ in range(3)]
                 if matched_text:
-                    phrases[i] = rgb_color_text(phrases[i], color[0], color[1], color[2])
+                    phrases[i] = rgb_color_text(phrases[i], color[0], color[1], color[2])  # 为对应的短语着色
                 mask_rgb = np.stack([mask, mask, mask], axis=-1) 
-                color_mask = np.array(color, dtype=np.uint8) * mask_rgb
+                color_mask = np.array(color, dtype=np.uint8) * mask_rgb  # 创建彩色掩码
 
                 save_img = np.where(mask_rgb, 
                         (save_img * 0.5 + color_mask * 0.5).astype(np.uint8), 
                         save_img)
-            if matched_text:    # [' swimming pool ', ' tennis court ', ' numerous small vehicles ']
+            if matched_text:     # [' swimming pool ', ' tennis court ', ' numerous small vehicles ']；重构描述文本
                 split_desc = response.split('[SEG]')
                 cleaned_segments = [re.sub(r'<p>(.*?)</p>', '', part).strip() for part in split_desc] # 移除<p>标签
                 reconstructed_desc = ""

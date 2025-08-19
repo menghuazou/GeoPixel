@@ -52,7 +52,7 @@ class FpnNeck(nn.Module):
     def __init__(
         self,
         position_encoding: nn.Module,
-        d_model: int,
+        d_model: int, # 输出特征维度
         backbone_channel_list: List[int],
         kernel_size: int = 1,
         stride: int = 1,
@@ -84,7 +84,7 @@ class FpnNeck(nn.Module):
                 ),
             )
 
-            self.convs.append(current)
+            self.convs.append(current) # 将主干网络不同层级的特征通道数统一为d_model
         self.fpn_interp_model = fpn_interp_model
         assert fuse_type in ["sum", "avg"]
         self.fuse_type = fuse_type
@@ -108,7 +108,7 @@ class FpnNeck(nn.Module):
         prev_features = None
         # forward in top-down order (from low to high resolution)
         n = len(self.convs) - 1
-        for i in range(n, -1, -1):
+        for i in range(n, -1, -1): # 自上而下特征传播
             x = xs[i]
             lateral_features = self.convs[n - i](x)
             if i in self.fpn_top_down_levels and prev_features is not None:

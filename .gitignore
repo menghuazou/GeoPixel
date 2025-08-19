@@ -25,3 +25,10 @@ model/IXC/SimHei.ttf
 
 # 忽略指定目录（末尾斜杠表示目录）
 model/sam2-hiera-large/
+
+/data/SAMRS/
+data/GeoPixelD/Annotation
+data/GeoPixelD/Annotation_mh
+data/GeoSamRSData.json
+data/GeoSamRSData copy.json
+output

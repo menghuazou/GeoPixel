@@ -140,10 +140,11 @@ class InternLMXComposer2ForCausalLM(InternLM2PreTrainedModel):
 
 
     def _set_gradient_checkpointing(self, module, value=False):
-        if isinstance(module, InternLM2Model):
-            module.gradient_checkpointing = value
+        if isinstance(module, InternLM2Model): # 如果模块是InternLM2Model类型，设置其梯度检查点标志
+            module.gradient_checkpointing = value # 如果启用梯度检查点，额外设置视觉编码器的检查点标志
         if value:
             self.vit.vision_tower.vision_model.encoder.gradient_checkpointing = value
+        # print(f"Setting GC for {type(module).__name__} to {value}")
 
     def get_input_embeddings(self):
         return self.model.tok_embeddings

@@ -166,6 +166,7 @@ def find_mismatched_files(data_path, output_file="mismatch_report.txt"):
 
 if __name__ == "__main__":
     # 使用示例 - 替换为你的数据路径配置文件
+    # 用于检测seg标记与mask数量不匹配的情况
     data_config_path = "data.txt"
 
     # 运行检测

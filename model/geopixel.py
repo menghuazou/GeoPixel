@@ -96,24 +96,24 @@ class GeoPixelMetaModel:
         ]
 
         for param in self.visual_model.parameters():
-            param.requires_grad = False
+            param.requires_grad = False # 冻结整个视觉模型
 
-        if config.train_mask_decoder: #  是否启用SAM掩码解码器（sam_mask_decoder）的训练状态
-            self.visual_model.sam_mask_decoder.train()
+        if config.train_mask_decoder: #  是否启用SAM掩码解码器（sam_mask_decoder）的训练状态，默认为True
+            self.visual_model.sam_mask_decoder.train() # 仅训练掩码解码器
             for param in self.visual_model.sam_mask_decoder.parameters():
-                param.requires_grad = True # 让所有参数参与训练
+                param.requires_grad = True # 解冻解码器参数
 
         # text projection layer
         in_dim = config.hidden_size  # 4096
         out_dim = config.out_dim    # 256
         text_projection_layers = [
-            nn.Linear(in_dim, in_dim),
+            nn.Linear(in_dim, in_dim), # 4096->4096
             nn.ReLU(inplace=True),
-            nn.Linear(in_dim, out_dim),
+            nn.Linear(in_dim, out_dim), # 4096->256
             nn.Dropout(0.0),
         ]
-        self.text_hidden_fcs = nn.ModuleList([nn.Sequential(*text_projection_layers)])
-        self.text_hidden_fcs.train()
+        self.text_hidden_fcs = nn.ModuleList([nn.Sequential(*text_projection_layers)]) # 文本投影层
+        self.text_hidden_fcs.train() # 微调文本投影层
         for param in self.text_hidden_fcs.parameters():
             param.requires_grad = True
 
@@ -264,10 +264,10 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
                     "gt_masks": gt_masks,
                 }
 
-            ce_loss = model_output.loss
+            ce_loss = model_output.loss # 用于衡量模型在文本生成、分类任务中的预测误差；值越小，说明模型对文本指令或标签的预测越准确
             ce_loss = ce_loss * self.ce_loss_weight
-            mask_bce_loss = 0
-            mask_dice_loss = 0
+            mask_bce_loss = 0 # 用于衡量模型生成的分割掩码与真实掩码之间的逐像素误差，值越小，说明模型对图像分割的预测越准确
+            mask_dice_loss = 0 # 值越小，说明预测掩码与真实掩码的重叠区域越多
             num_masks = 0
 
             for batch_idx in range(len(pred_masks)): # for every image
@@ -298,7 +298,7 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
             mask_dice_loss = self.dice_loss_weight * mask_dice_loss / (num_masks + 1e-8)
             mask_loss = mask_bce_loss + mask_dice_loss
 
-            loss = ce_loss + mask_loss
+            loss = ce_loss + mask_loss # 总损失
             outputs = CausalLMOutputWithPast(
                 loss=loss,
                 logits=model_output.logits,
@@ -365,23 +365,23 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
             response = response.replace("[UNUSED_TOKEN_145]","")
             history = history + [(query, response)]
             if len(images)==1 and isinstance(images[0], str):
-                output_hidden_states = outputs.hidden_states[-1] # 最后一层隐藏状态
-                seg_token_mask = (output_ids[:, 1:-1] == self.seg_token_idx).to(output_hidden_states.device) # 分割标记
-                inputs_embeds_len = inputs['inputs_embeds'].size(1)
+                output_hidden_states = outputs.hidden_states[-1] # 最后一层隐藏状态 # [batch, seq_len, text_dim]
+                seg_token_mask = (output_ids[:, 1:-1] == self.seg_token_idx).to(output_hidden_states.device) # 分割标记；找到seg_token在生成文本中的索引
+                inputs_embeds_len = inputs['inputs_embeds'].size(1) # 获取了输入嵌入张量中第 1 维的长度
                 seg_token_mask = torch.cat(
                     [
                         torch.zeros((seg_token_mask.shape[0], inputs_embeds_len), device=output_hidden_states.device).bool(),
                         seg_token_mask,
                     ],
                     dim=1,
-                )
+                ) # 沿列方向拼接全零张量和原始掩码张量
                 hidden_states = []
-                assert len(self.model.text_hidden_fcs) == 1
-                hidden_states.append(self.model.text_hidden_fcs[0](output_hidden_states))
-                last_hidden_state = torch.stack(hidden_states, dim=-1).sum(dim=-1)
+                assert len(self.model.text_hidden_fcs) == 1 # fully connected layers
+                hidden_states.append(self.model.text_hidden_fcs[0](output_hidden_states)) # 对原始隐藏状态进行线性变换
+                last_hidden_state = torch.stack(hidden_states, dim=-1).sum(dim=-1) # 合并投影结果
                 seg_token_mask = seg_token_mask.to(last_hidden_state.device)
-                pred_embeddings = [states[masks] for states, masks in zip(last_hidden_state, seg_token_mask)]
-                image_g_features, ori_hw = self.encode_g_img(images[0])  # device='cuda:1', ori_hw:  [(800, 800)]dtype=torch.bfloat16) encode_g_img 与前面 encode_img 的不同？
+                pred_embeddings = [states[masks] for states, masks in zip(last_hidden_state, seg_token_mask)] # 根据每个样本的掩码（seg_token_mask），从对应的隐藏状态（last_hidden_state）中提取被标记为有效的位置的嵌入向；pred_embeddings编码了response中对应对象[SEG]的语义信息，作为 SAM 的文本提示
+                image_g_features, ori_hw = self.encode_g_img(images[0])  # 图像编码 device='cuda:1', ori_hw:  [(800, 800)]dtype=torch.bfloat16)
 
                 for i in range(len(pred_embeddings)): # len(pred_embeddings)=1
                     if (pred_embeddings[i].numel()== 0):
@@ -414,6 +414,6 @@ class GeoPixelForCausalLM(InternLMXComposer2ForCausalLM):
                         low_res_masks,
                         ori_hw[i],
                     )
-                    all_pred_masks.append(pred_masks[:, 0])
+                    all_pred_masks.append(pred_masks[:, 0]) # 所有行的第一列：SAM 默认输出3个候选掩码（质量排序：选取，索引0，对应最高置信度的预测结果）
 
         return response, all_pred_masks # all_pred_masks: [[device(type='cuda', index=1)]]

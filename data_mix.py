@@ -11,7 +11,7 @@ from pycocotools import mask as M
 
 def conv2text(sources):
     END_HUMAN = '[UNUSED_TOKEN_145]\n'
-    END_BOT = '[UNUSED_TOKEN_145]\n'
+    END_BOT = '[UNUSED_TOKEN_145]\n' # 结束标志
     conversation = ''
 
     for idx, sentence in enumerate(sources):
@@ -36,10 +36,10 @@ class ImageProcessorHD:
 
     def __init__(self, resolution=560, hd_num=18):
         mean = (0.48145466, 0.4578275, 0.40821073)
-        std = (0.26862954, 0.26130258, 0.27577711)
+        std = (0.26862954, 0.26130258, 0.27577711) # ImageNet数据集的平均值和标准差
         self.normalize = transforms.Normalize(mean, std)
         self.resolution = resolution
-        self.hd_num = hd_num
+        self.hd_num = hd_num  # 区域数量
         print(f'hd_num = {self.hd_num}')
         self.transform = transforms.Compose([
             transforms.ToTensor(),
@@ -47,6 +47,7 @@ class ImageProcessorHD:
         ])
 
     def __call__(self, item):
+        print("---------item:"+item)
         item = Image.open(item).convert('RGB')
         return self.transform(
             R560_HD18_Identity_transform(
@@ -72,11 +73,11 @@ class Mix_dataset(Dataset):
         self.batch_size = batch_size
         self.set_seed = False
         self.local_rank = local_rank
-        for _, d in json_datas.items():
-            has_img =  'image' in d[0].keys()
+        for _, d in json_datas.items(): # { 'data/GeoSamRSData.json': [ {样本1数据}, {样本2数据}, ... ], 'other_dataset.json': [ ... ] }
+            has_img =  'image' in d[0].keys() # 只检查每个文件中的第一个样本
             has_mask = ('polygons' in d[0].keys()) or ('segmentation' in d[0].keys())
 
-            sub_data_set = Sample_dataset(
+            sub_data_set = Sample_dataset( # 使用整个列表 d 创建数据集
                 d, 
                 batch_size, 
                 has_img=has_img,
@@ -99,7 +100,7 @@ class Mix_dataset(Dataset):
         self.data_ratio_grounding = [
             float(ratio) / sum(self.data_num_grounding)
             for ratio in self.data_num_grounding
-        ]
+        ] # 计算每个数据子集在整体中的比例权重
         self.data_ratio_multi = [
             float(ratio) / sum(self.data_num_multi)
             for ratio in self.data_num_multi
@@ -116,7 +117,7 @@ class Mix_dataset(Dataset):
     def __len__(self):
         return int(self.data_num / self.batch_size)
 
-    def __getitem__(self, index):
+    def __getitem__(self, index): # 使用`DataLoader`加载数据集时，`DataLoader`内部会调用`Dataset`的`__getitem__`方法来获取数据; index 随机：0 到 len(dataset) - 1
         if not self.set_seed:
             random.seed(index)
             self.set_seed = True
@@ -127,12 +128,12 @@ class Mix_dataset(Dataset):
                 'All _grounding, _multi and _text are empty. Cannot sample any data.')
         
         if len(self.datasets_grounding) > 0 and (self.use_grounding < self.batch_size
-                                             or ( len(self.datasets_multi) == 0 and len(self.datasets_text) == 0 )):
+                                             or ( len(self.datasets_multi) == 0 and len(self.datasets_text) == 0 )): # 有grounding数据且需要采样grounding:
             data_idx = random.choices(
                 range(len(self.data_ratio_grounding)),
                 weights=self.data_ratio_grounding,
                 k=1)[0]
-            sample = self.datasets_grounding[data_idx].get_item()
+            sample = self.datasets_grounding[data_idx].get_item() # 返回的是一个批次（包含多个样本）; 从grounding数据集加权随机选择一个子集
         elif len(self.datasets_multi) > 0 and (self.use_multi < self.batch_size
                                              or len(self.datasets_text) == 0):
             data_idx = random.choices(
@@ -155,7 +156,7 @@ class Mix_dataset(Dataset):
             self.use_grounding = 0
         if self.use_multi == self.batch_size * self.num_of_ds:
             self.use_multi = 0
-        return dict(samples=sample)
+        return dict(samples=sample) # 返回一个字典 {'samples': sample}，其中包含一个批次的数据
 
 
 class Sample_dataset(Dataset):
@@ -203,6 +204,7 @@ class Sample_dataset(Dataset):
                 if 'polygons' in self.raw_data[i]:
                     polygons_file = self.raw_data[i]['polygons']
                     assert isinstance(polygons_file, str), "polygons_file must be a string"
+                    print("file_name:"+polygons_file)
                     with open(polygons_file, 'r') as file:
                         try:
                             data = json.load(file)  
@@ -211,16 +213,11 @@ class Sample_dataset(Dataset):
                     # Processing the polygons data
                     masks = []
                     # 在 data_mix.py 的 __get_item__ 方法中添加调试代码
-                    print(f"Sample keys: {list(data.keys())}")  # 查看实际存在的键
+                    # print(f"Sample keys: {list(data.keys())}")  # 查看实际存在的键
                     # print(f"Data source: {self.data_list[idx]}")  # 定位问题文件
                     for polygon in data["polygons"]:
-                    # for polygon in data["annotations"]["polygons"]["polygon"]:
                         mask = np.zeros((h, w), dtype=np.uint8)
-                        # for poly in polygon:
-                        #     assert len(poly) > 0 and len(poly[0]) == 2, "invalid multiple polygons"
-                        #     cv2.fillPoly(mask, np.array([poly], dtype=np.int32), color=1)
                         assert len(polygon) > 0 and len(polygon[0]) == 2, "invalid multiple polygons"
-                        # cv2.fillPoly(mask, np.array([poly], dtype=np.int32), color=1)
                         cv2.fillPoly(mask, np.array([polygon], dtype=np.int32), color=1)
                         masks.append(mask)
 
@@ -228,7 +225,7 @@ class Sample_dataset(Dataset):
                     mask_count = len(masks)
                     # 检查掩码数量是否匹配，不匹配时跳过
                     if mask_count != seg_count:
-                        print(f"掩码数量不匹配: 图像={image_file}, [SEG]标记={seg_count}, 掩码={mask_count}")
+                        # print(f"掩码数量不匹配: 图像={image_file}, [SEG]标记={seg_count}, 掩码={mask_count}")
                         return None  # 返回None表示跳过此样本
                     # assert len(masks) == conv_text.count('[SEG]') , f"number of grounding tokens{seg_cout} are not equal to number of masks{lenofmask} provided with image: {image_file}"
 
@@ -260,33 +257,11 @@ class Sample_dataset(Dataset):
         text_input, image, image_g, masks, ori_hw = [], [], [], [], []
 
         valid_samples = 0
-        # for i in range(self.batch_size):
-        #     idx = random.randrange(len(self.raw_data))
-        #     sample = self.__get_item__(idx)
-        #     text_input.append(sample['text_input'])
-        #
-        #     if sample['image'] is None:
-        #         pass
-        #     else:
-        #         images_batch = []       # list of 1xCxHxW
-        #         if type(sample['image']) is list:
-        #             for im in sample['image']:
-        #                 images_batch.append(im.unsqueeze(0))
-        #         else:
-        #             images_batch.append(sample['image'].unsqueeze(0))
-        #             if sample['image_g'] is None:
-        #                 pass
-        #             else:
-        #                 image_g.append(sample['image_g'].unsqueeze(0))
-        #                 masks.append(sample['masks'])
-        #                 ori_hw.append(sample['ori_hw'])
-        #         image.append(images_batch)
-
         # 重试机制确保获得足够数量的有效样本
         max_attempts = self.batch_size * 5  # 最多尝试5倍于批大小的次数
         attempts = 0
 
-        while valid_samples < self.batch_size and attempts < max_attempts:
+        while valid_samples < self.batch_size and attempts < max_attempts: # # ... [尝试获取 batch_size 个有效样本] ...
             attempts += 1
             idx = random.randrange(len(self.raw_data))
             sample = self.__get_item__(idx)
@@ -314,12 +289,9 @@ class Sample_dataset(Dataset):
 
         # 如果未能获得足够样本，使用部分批次或报错
         if valid_samples < self.batch_size:
-            print(f"⚠️ 警告: 只获取到 {valid_samples}/{self.batch_size} 个有效样本")
+            print(f"警告: 只获取到 {valid_samples}/{self.batch_size} 个有效样本")
             # 这里可以根据需要决定是继续使用部分批次还是报错
             # 为了安全，我们继续使用部分批次
-
-
-
         if self.has_mask:
             data_type = 'grounding' 
         elif self.has_img : 
@@ -343,4 +315,4 @@ class Sample_dataset(Dataset):
             sample['image_g'] = image_g
             sample['ori_hw'] = ori_hw
             sample['masks'] = masks
-        return sample
+        return sample # 返回的是一个 批次(batch) 的数据，而不是单个样本
